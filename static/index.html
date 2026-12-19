@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#071324" />
+  <title>Moto G54 Command Deck</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Fondo dinámico difuminado del wallpaper de Windows -->
+  <div id="wallpaper-bg" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <main class="deck-grid">
+    <!-- COLUMNA IZQUIERDA: Reloj, Clima y Estado -->
+    <section class="panel col-left">
+      <div class="card clock-card">
+        <div id="clock-time" class="clock-time">--:--</div>
+        <div id="clock-date" class="clock-date">Cargando fecha...</div>
+      </div>
+
+      <div class="card weather-card">
+        <div class="weather-icon" id="weather-icon">🌤️</div>
+        <div class="weather-info">
+          <div class="weather-temp" id="weather-temp">--°C</div>
+          <div class="weather-city" id="weather-city">Buscando clima...</div>
+        </div>
+      </div>
+
+      <!-- Marco de fotos -->
+      <div class="card photo-card" id="photo-card" title="Toca para pasar a la siguiente foto">
+        <img id="photo-img" class="photo-img hidden" alt="Recuerdo" />
+        <div id="photo-empty" class="photo-empty">
+          <span>🖼️</span>
+          <small>Pon fotos en <b>photos/</b></small>
+        </div>
+      </div>
+
+      <div class="card status-card">
+        <div class="status-row">
+          <span class="dot" id="ws-dot"></span>
+          <span id="ws-label">Conectando al PC...</span>
+        </div>
+        <div class="status-row sub">
+          <span class="dot" id="lhm-dot"></span>
+          <span id="lhm-label">Sensores LHM: esperando...</span>
+        </div>
+        <button id="btn-fullscreen" class="btn-pill" type="button">
+          ⛶ Pantalla completa
+        </button>
+      </div>
+    </section>
+
+    <!-- COLUMNA CENTRAL: Monitor de Hardware -->
+    <section class="panel col-center">
+      <div class="gauges-row">
+        <!-- Gauge CPU -->
+        <div class="card gauge-card">
+          <svg class="gauge-svg" viewBox="0 0 120 120">
+            <circle class="gauge-track" cx="60" cy="60" r="50" />
+            <circle class="gauge-fill" id="cpu-ring" cx="60" cy="60" r="50" />
+          </svg>
+          <div class="gauge-center">
+            <span class="gauge-val" id="cpu-val">0%</span>
+            <span class="gauge-title">CPU</span>
+            <span class="gauge-sub" id="cpu-temp">-- °C</span>
+          </div>
+        </div>
+
+        <!-- Gauge GPU -->
+        <div class="card gauge-card">
+          <svg class="gauge-svg" viewBox="0 0 120 120">
+            <circle class="gauge-track" cx="60" cy="60" r="50" />
+            <circle class="gauge-fill accent-2" id="gpu-ring" cx="60" cy="60" r="50" />
+          </svg>
+          <div class="gauge-center">
+            <span class="gauge-val" id="gpu-val">--%</span>
+            <span class="gauge-title">GPU</span>
+            <span class="gauge-sub" id="gpu-temp">-- °C</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barras RAM y Disco -->
+      <div class="card bars-card">
+        <div class="bar-item">
+          <div class="bar-head">
+            <span>RAM</span>
+            <span id="ram-text">0 / 0 GB</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="ram-bar"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head">
+            <span>Disco C:</span>
+            <span id="disk-text">0%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill accent-2" id="disk-bar"></div></div>
+        </div>
+      </div>
+
+      <!-- Red y Ventiladores -->
+      <div class="mini-row">
+        <div class="card mini-card">
+          <span class="mini-label">RED</span>
+          <div class="mini-val" id="net-down">↓ 0 KB/s</div>
+          <div class="mini-sub" id="net-up">↑ 0 KB/s</div>
+        </div>
+        <div class="card mini-card">
+          <span class="mini-label">VENTILADORES</span>
+          <div class="mini-val" id="fan-rpm">-- RPM</div>
+          <div class="mini-sub" id="fan-name">LibreHardwareMonitor</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUMNA DERECHA: Stream Deck + Multimedia + Energía -->
+    <section class="panel col-right">
+      <div class="card deck-card">
+        <div class="section-title">STREAM DECK</div>
+        <div id="apps-grid" class="apps-grid">
+          <!-- Botones cargados desde config.json -->
+        </div>
+      </div>
+
+      <div class="card media-card">
+        <button class="media-btn" data-media="prev" title="Anterior">⏮</button>
+        <button class="media-btn primary" data-media="play_pause" title="Play/Pausa">⏯</button>
+        <button class="media-btn" data-media="next" title="Siguiente">⏭</button>
+        <button class="media-btn" data-media="vol_down" title="Bajar volumen">🔉</button>
+        <button class="media-btn" data-media="mute" title="Silenciar">🔇</button>
+        <button class="media-btn" data-media="vol_up" title="Subir volumen">🔊</button>
+      </div>
+
+      <div class="card power-card">
+        <button class="power-btn" data-power="lock" data-confirm="false">🔒 Bloquear</button>
+        <button class="power-btn" data-power="sleep" data-confirm="true">🌙 Suspender</button>
+        <button class="power-btn warn" data-power="restart" data-confirm="true">🔄 Reiniciar</button>
+        <button class="power-btn danger" data-power="shutdown" data-confirm="true">⏻ Apagar</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de confirmación para acciones críticas -->
+  <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <p id="confirm-text">¿Confirmar acción?</p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="btn-pill" type="button">Cancelar</button>
+        <button id="confirm-ok" class="btn-pill danger" type="button">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
