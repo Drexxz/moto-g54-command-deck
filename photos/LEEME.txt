@@ -1,0 +1,5 @@
+Pon aqui tus fotos favoritas (.jpg, .jpeg, .png, .webp, .gif) y apareceran
+automaticamente en el marco de la pantalla de tu Moto G54.
+
+Si prefieres usar otra carpeta de tu PC (por ejemplo Tus Imagenes), cambia
+"photos_dir" en config.json por la ruta completa de esa carpeta.
