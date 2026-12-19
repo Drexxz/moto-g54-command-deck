@@ -1,0 +1,47 @@
+{
+  "port": 8000,
+  "lhm_url": "http://localhost:8085/data.json",
+  "city": "auto",
+  "lat": null,
+  "lon": null,
+  "photos_dir": "photos",
+  "photo_interval_sec": 12,
+  "apps": [
+    {
+      "id": "explorer",
+      "label": "Archivos",
+      "icon": "📁",
+      "command": "explorer.exe"
+    },
+    {
+      "id": "calc",
+      "label": "Calculadora",
+      "icon": "🧮",
+      "command": "calc.exe"
+    },
+    {
+      "id": "notepad",
+      "label": "Notas",
+      "icon": "📝",
+      "command": "notepad.exe"
+    },
+    {
+      "id": "taskmgr",
+      "label": "Tareas",
+      "icon": "📊",
+      "command": "taskmgr.exe"
+    },
+    {
+      "id": "cmd",
+      "label": "Terminal",
+      "icon": "💻",
+      "command": "wt.exe"
+    },
+    {
+      "id": "browser",
+      "label": "Navegador",
+      "icon": "🌐",
+      "command": "https://www.google.com"
+    }
+  ]
+}

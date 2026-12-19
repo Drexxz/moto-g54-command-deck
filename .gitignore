@@ -1,0 +1,20 @@
+# Entorno virtual y caché de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Binarios de terceros (descargar LibreHardwareMonitor por separado)
+LibreHardwareMonitor/
+
+# Fotos personales en el marco (solo se conserva photos/LEEME.txt)
+photos/*.jpg
+photos/*.jpeg
+photos/*.png
+photos/*.webp
+photos/*.gif
+
+# Configuración local opcional y variables de entorno
+.env
+config.local.json
